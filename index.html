@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Baku RolePlay</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at center, #29251b 0%, #11110f 65%, #080808 100%);
+}
+
+.panel {
+    width: 420px;
+    padding: 42px;
+    background: rgba(15, 15, 14, 0.96);
+    border: 1px solid rgba(214, 168, 75, 0.45);
+    border-radius: 14px;
+    box-shadow: 0 0 55px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    animation: appear .6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #fff;
+}
+
+.logo span {
+    color: #d6a84b;
+}
+
+.subtitle {
+    color: #8f8a7d;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 8px;
+}
+
+.line {
+    width: 65px;
+    height: 2px;
+    background: #d6a84b;
+    margin: 25px auto;
+}
+
+.welcome {
+    font-size: 23px;
+    color: #d6a84b;
+    margin-bottom: 10px;
+}
+
+.username {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.label {
+    display: block;
+    text-align: left;
+    color: #c5ad78;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #22211e;
+    border: 1px solid #39352c;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: #d6a84b;
+    box-shadow: 0 0 10px rgba(214, 168, 75, .15);
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: linear-gradient(135deg, #e8c16d, #b88932);
+    border: none;
+    border-radius: 6px;
+    color: #17130b;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.switch {
+    display: block;
+    margin-top: 22px;
+    color: #bca36b;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.switch:hover {
+    color: #f1cf80;
+}
+
+.message {
+    min-height: 20px;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #ff7777;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #555147;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+    <div class="logo">GOLDEN <span>BAKU</span></div>
+    <div class="subtitle">ROLEPLAY</div>
+
+    <div class="line"></div>
+
+    <div id="loginSection">
+
+        <div class="welcome">Xoş gəlmisən!</div>
+        <div class="username" id="loginUsername">Yüklənir...</div>
+
+        <form id="loginForm">
+            <label class="label" for="loginPassword">ŞİFRƏ</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Şifrənizi daxil edin"
+                maxlength="64"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                DAXİL OL
+            </button>
+        </form>
+
+        <span class="switch" id="showRegister">
+            Hesabınız yoxdur? Qeydiyyatdan keçin
+        </span>
+
+    </div>
+
+    <div id="registerSection" hidden>
+
+        <div class="welcome">Hesab yarat</div>
+        <div class="username" id="registerUsername">Yüklənir...</div>
+
+        <form id="registerForm">
+            <label class="label" for="registerPassword">YENİ ŞİFRƏ</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Yeni şifrənizi daxil edin"
+                minlength="8"
+                maxlength="64"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="registerButton">
+                QEYDİYYATDAN KEÇ
+            </button>
+        </form>
+
+        <span class="switch" id="showLogin">
+            Artıq hesabınız var? Daxil olun
+        </span>
+
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="footer">GOLDEN BAKU © 2026</div>
+
+</div>
+
+<script>
+const loginSection = document.getElementById("loginSection");
+const registerSection = document.getElementById("registerSection");
+const message = document.getElementById("message");
+
+const loginPassword = document.getElementById("loginPassword");
+const registerPassword = document.getElementById("registerPassword");
+
+const loginButton = document.getElementById("loginButton");
+const registerButton = document.getElementById("registerButton");
+
+let playerUsername = "";
+let currentMode = "login";
+
+function setUsername(username) {
+    playerUsername = username;
+
+    document.getElementById("loginUsername").textContent = username;
+    document.getElementById("registerUsername").textContent = username;
+}
+
+function setMode(mode) {
+    currentMode = mode;
+    message.textContent = "";
+
+    loginPassword.value = "";
+    registerPassword.value = "";
+
+    loginSection.hidden = mode !== "login";
+    registerSection.hidden = mode !== "register";
+}
+
+function setBusy(busy) {
+    loginButton.disabled = busy;
+    registerButton.disabled = busy;
+}
+
+function showMessage(text, success) {
+    message.textContent = text;
+    message.style.color = success ? "#d6a84b" : "#ff7777";
+}
+
+document.getElementById("showRegister").addEventListener("click", function() {
+    setMode("register");
+});
+
+document.getElementById("showLogin").addEventListener("click", function() {
+    setMode("login");
+});
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const password = loginPassword.value;
+
+    if (!playerUsername) {
+        showMessage("İstifadəçi məlumatları yüklənmədi.", false);
+        return;
+    }
+
+    if (password.length < 8 || password.length > 64) {
+        showMessage("Şifrə 8-64 simvol arasında olmalıdır.", false);
+        return;
+    }
+
+    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
+        setBusy(true);
+        showMessage("Giriş yoxlanılır...", true);
+        cef.emit("login:submit", playerUsername, password);
+    } else {
+        showMessage("Server bağlantısı tapılmadı.", false);
+    }
+});
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const password = registerPassword.value;
+
+    if (!playerUsername) {
+        showMessage("İstifadəçi məlumatları yüklənmədi.", false);
+        return;
+    }
+
+    if (password.length < 8 || password.length > 64) {
+        showMessage("Şifrə 8-64 simvol arasında olmalıdır.", false);
+        return;
+    }
+
+    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
+        setBusy(true);
+        showMessage("Hesab yaradılır...", true);
+        cef.emit("register:submit", playerUsername, password);
+    } else {
+        showMessage("Server bağlantısı tapılmadı.", false);
+    }
+});
+
+if (typeof cef !== "undefined" && typeof cef.on === "function") {
+
+    cef.on("auth:username", function(username) {
+        setUsername(username);
+    });
+
+    cef.on("auth:mode", function(mode) {
+        setMode(mode);
+    });
+
+    cef.on("auth:result", function(success, text) {
+        setBusy(false);
+        showMessage(text, success);
+    });
+}
+</script>
+
+</body>
+</html>
