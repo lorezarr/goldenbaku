@@ -19,37 +19,40 @@ body {
     overflow: hidden;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
+    padding: 0 4vw;
     font-family: Arial, sans-serif;
     color: #fff;
-    background: radial-gradient(ellipse at center, #29251b 0%, #11110f 65%, #080808 100%);
+    background: transparent;
 }
 
 .panel {
-    width: 460px;
-    max-height: 95vh;
+    width: 430px;
+    max-height: 94vh;
     overflow-y: auto;
-    padding: 32px;
-    background: rgba(15, 15, 14, 0.97);
-    border: 1px solid rgba(214, 168, 75, 0.45);
+    padding: 30px;
+    background: rgba(13, 13, 12, 0.96);
+    border: 1px solid rgba(214, 168, 75, 0.55);
     border-radius: 14px;
-    box-shadow: 0 0 55px rgba(0,0,0,.8);
+    box-shadow: 0 0 45px rgba(0,0,0,.65);
     text-align: center;
-    animation: appear .5s ease;
+    animation: appear .4s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateX(15px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 .logo {
-    font-size: 31px;
+    font-size: 29px;
     font-weight: 900;
     letter-spacing: 3px;
 }
 
-.logo span { color: #d6a84b; }
+.logo span {
+    color: #d6a84b;
+}
 
 .subtitle {
     color: #8f8a7d;
@@ -62,20 +65,21 @@ body {
     width: 65px;
     height: 2px;
     background: #d6a84b;
-    margin: 22px auto;
+    margin: 20px auto;
 }
 
 .welcome {
-    font-size: 22px;
+    font-size: 21px;
     color: #d6a84b;
     margin-bottom: 10px;
 }
 
 .username {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: bold;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     letter-spacing: 1px;
+    overflow-wrap: anywhere;
 }
 
 .label {
@@ -84,7 +88,7 @@ body {
     color: #c5ad78;
     font-size: 11px;
     letter-spacing: 2px;
-    margin: 16px 0 9px;
+    margin: 17px 0 9px;
 }
 
 input {
@@ -110,8 +114,8 @@ button {
     border-radius: 6px;
     color: #17130b;
     font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 1.5px;
+    font-size: 12px;
+    letter-spacing: 1px;
     cursor: pointer;
     transition: .2s;
 }
@@ -140,19 +144,21 @@ button:disabled {
     cursor: pointer;
 }
 
-.switch:hover { color: #f1cf80; }
+.switch:hover {
+    color: #f1cf80;
+}
 
 .message {
     min-height: 20px;
-    margin-top: 17px;
+    margin-top: 15px;
     font-size: 12px;
     color: #ff7777;
     line-height: 1.5;
 }
 
 .footer {
-    margin-top: 24px;
-    color: #555147;
+    margin-top: 22px;
+    color: #625c4f;
     font-size: 9px;
     letter-spacing: 2px;
 }
@@ -163,7 +169,7 @@ button:disabled {
 
 .gender-options {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
 
 .gender-button {
@@ -179,21 +185,26 @@ button:disabled {
     border-color: #e8c16d;
 }
 
+.skin-section {
+    margin-top: 18px;
+    padding-top: 4px;
+}
+
 .skin-grid {
     display: grid;
     grid-template-columns: repeat(4,1fr);
-    gap: 9px;
+    gap: 8px;
     margin-top: 12px;
 }
 
 .skin-card {
+    min-height: 48px;
+    padding: 9px 4px;
     background: #24221d;
     color: #c5ad78;
     border: 1px solid #51452f;
     border-radius: 6px;
-    padding: 12px 5px;
-    font-size: 13px;
-    cursor: pointer;
+    font-size: 11px;
 }
 
 .skin-card.active {
@@ -206,19 +217,47 @@ button:disabled {
     border-color: #d6a84b;
 }
 
+.preview-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.rotate-button {
+    flex: 1;
+    padding: 11px;
+    background: #29261f;
+    border: 1px solid #665331;
+    color: #e5c477;
+    font-size: 18px;
+}
+
 .selected-skin {
-    margin-top: 14px;
+    margin-top: 12px;
     color: #d6a84b;
-    font-size: 12px;
+    font-size: 11px;
 }
 
-#characterSection .username {
-    margin-bottom: 10px;
+.gender-hint {
+    margin-top: 12px;
+    padding: 13px;
+    color: #999184;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(214,168,75,.15);
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
 }
 
-@media(max-width:500px) {
+@media(max-width:600px) {
+    body {
+        justify-content: center;
+        padding: 10px;
+    }
+
     .panel {
-        width: 94%;
+        width: 100%;
+        max-height: 96vh;
         padding: 23px;
     }
 }
@@ -226,18 +265,14 @@ button:disabled {
 </head>
 
 <body>
-
 <div class="panel">
 
     <div class="logo">GOLDEN <span>BAKU</span></div>
     <div class="subtitle">ROLEPLAY</div>
-
     <div class="line"></div>
 
     <!-- LOGIN -->
-
     <div id="loginSection">
-
         <div class="welcome">Xoş gəlmisən!</div>
         <div class="username" id="loginUsername">Yüklənir...</div>
 
@@ -260,13 +295,10 @@ button:disabled {
         <span class="switch" id="showRegister">
             Hesabınız yoxdur? Qeydiyyatdan keçin
         </span>
-
     </div>
 
     <!-- REGISTER -->
-
     <div id="registerSection" hidden>
-
         <div class="welcome">Hesab yarat</div>
         <div class="username" id="registerUsername">Yüklənir...</div>
 
@@ -290,80 +322,61 @@ button:disabled {
         <span class="switch" id="showLogin">
             Artıq hesabınız var? Daxil olun
         </span>
-
     </div>
 
     <!-- CHARACTER CREATION -->
-
     <div id="characterSection" hidden>
-
         <div class="welcome">Xarakter yarat</div>
-        <div class="username">GOLDEN BAKU</div>
+        <div class="username" id="characterUsername">Yüklənir...</div>
 
-        <form id="characterForm">
+        <div class="label">CİNSİYYƏTİNİ SEÇ</div>
 
-            <label class="label" for="firstName">ADINIZ</label>
-            <input
-                type="text"
-                id="firstName"
-                placeholder="Adınızı daxil edin"
-                minlength="2"
-                maxlength="23"
-                autocomplete="off"
-                required
-            >
+        <div class="gender-options">
+            <button type="button" class="gender-button" id="maleButton">
+                KİŞİ
+            </button>
 
-            <label class="label" for="lastName">SOYADINIZ</label>
-            <input
-                type="text"
-                id="lastName"
-                placeholder="Soyadınızı daxil edin"
-                minlength="2"
-                maxlength="23"
-                autocomplete="off"
-                required
-            >
+            <button type="button" class="gender-button" id="femaleButton">
+                QADIN
+            </button>
+        </div>
 
-            <label class="label">CİNSİYYƏT</label>
+        <div class="gender-hint" id="genderHint">
+            Davam etmək üçün əvvəlcə xarakterinizin cinsiyyətini seçin.
+        </div>
 
-            <div class="gender-options">
-                <button
-                    type="button"
-                    class="gender-button active"
-                    id="maleButton"
-                >
-                    KİŞİ
-                </button>
-
-                <button
-                    type="button"
-                    class="gender-button"
-                    id="femaleButton"
-                >
-                    QADIN
-                </button>
-            </div>
-
-            <label class="label">XARAKTERİN SKİNİ</label>
+        <div class="skin-section" id="skinSection" hidden>
+            <div class="label">XARAKTERİN GÖRÜNÜŞÜ</div>
 
             <div class="skin-grid" id="skinGrid"></div>
 
             <div class="selected-skin" id="selectedSkin">
-                Seçilmiş skin: 78
+                Görünüş seçilməyib
             </div>
 
-            <button class="main-button" type="submit" id="characterButton">
+            <div class="preview-controls">
+                <button type="button" class="rotate-button" id="rotateLeft">
+                    &#8634;
+                </button>
+
+                <button type="button" class="rotate-button" id="rotateRight">
+                    &#8635;
+                </button>
+            </div>
+
+            <button
+                class="main-button"
+                type="button"
+                id="characterButton"
+                disabled
+            >
                 XARAKTER YARAT
             </button>
-
-        </form>
-
+        </div>
     </div>
 
     <div class="message" id="message"></div>
-
     <div class="footer">GOLDEN BAKU © 2026</div>
-
 </div>
 
 <script>
@@ -379,20 +392,46 @@ const loginButton = document.getElementById("loginButton");
 const registerButton = document.getElementById("registerButton");
 const characterButton = document.getElementById("characterButton");
 
-let playerUsername = "";
-let currentMode = "login";
-
-let selectedGender = 1;
-let selectedSkin = 78;
-
 const maleSkins = [78,79,134,135,136,137,200,239];
 const femaleSkins = [63,64,77,145,152,199];
 
-function setUsername(username) {
-    playerUsername = username;
+let playerUsername = "";
+let selectedGender = 0;
+let selectedSkin = -1;
+let currentMode = "login";
+let characterBusy = false;
 
-    document.getElementById("loginUsername").textContent = username;
-    document.getElementById("registerUsername").textContent = username;
+function emit(name, ...args) {
+    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
+        cef.emit(name, ...args);
+        return true;
+    }
+
+    showMessage("Server bağlantısı tapılmadı.", false);
+    return false;
+}
+
+function setUsername(username) {
+    playerUsername = String(username || "");
+
+    document.getElementById("loginUsername").textContent = playerUsername;
+    document.getElementById("registerUsername").textContent = playerUsername;
+    document.getElementById("characterUsername").textContent = playerUsername;
+}
+
+function showMessage(text, success) {
+    message.textContent = text || "";
+    message.style.color = success ? "#d6a84b" : "#ff7777";
+}
+
+function setBusy(busy) {
+    loginButton.disabled = busy;
+    registerButton.disabled = busy;
+    characterBusy = busy;
+
+    if (characterButton) {
+        characterButton.disabled = busy || selectedGender === 0 || selectedSkin < 0;
+    }
 }
 
 function setMode(mode) {
@@ -405,95 +444,110 @@ function setMode(mode) {
 
     loginPassword.value = "";
     registerPassword.value = "";
+
     setBusy(false);
 }
 
-function setBusy(busy) {
-    loginButton.disabled = busy;
-    registerButton.disabled = busy;
-    characterButton.disabled = busy;
-}
+function showCharacterScreen(username) {
+    if (username) {
+        setUsername(username);
+    }
 
-function showMessage(text, success) {
-    message.textContent = text;
-    message.style.color = success ? "#d6a84b" : "#ff7777";
-}
-
-function showCharacterScreen() {
     loginSection.hidden = true;
     registerSection.hidden = true;
     characterSection.hidden = false;
 
     message.textContent = "";
-    setBusy(false);
 
-    selectedGender = 1;
-    selectedSkin = maleSkins[0];
+    selectedGender = 0;
+    selectedSkin = -1;
 
-    updateGenderButtons();
-    renderSkins();
+    document.getElementById("skinSection").hidden = true;
+    document.getElementById("genderHint").hidden = false;
+
+    document.getElementById("maleButton").classList.remove("active");
+    document.getElementById("femaleButton").classList.remove("active");
+
+    characterButton.disabled = true;
+    characterBusy = false;
 }
 
-function updateGenderButtons() {
+function selectGender(gender) {
+    if (characterBusy) return;
+
+    selectedGender = gender;
+
+    const skins = gender === 1 ? maleSkins : femaleSkins;
+    selectedSkin = skins[0];
+
     document.getElementById("maleButton").classList.toggle(
         "active",
-        selectedGender === 1
+        gender === 1
     );
 
     document.getElementById("femaleButton").classList.toggle(
         "active",
-        selectedGender === 2
+        gender === 2
     );
+
+    document.getElementById("genderHint").hidden = true;
+    document.getElementById("skinSection").hidden = false;
+
+    renderSkins();
+    emit("character:preview", String(selectedGender), String(selectedSkin));
+
+    characterButton.disabled = false;
 }
 
 function renderSkins() {
     const grid = document.getElementById("skinGrid");
-
     const skins = selectedGender === 1 ? maleSkins : femaleSkins;
-
-    if (!skins.includes(selectedSkin)) {
-        selectedSkin = skins[0];
-    }
 
     grid.innerHTML = "";
 
-    skins.forEach(function(skin) {
+    skins.forEach(function(skin, index) {
         const button = document.createElement("button");
 
         button.type = "button";
         button.className = "skin-card";
-        button.textContent = skin;
+        button.textContent = "GÖRÜNÜŞ " + (index + 1);
 
         if (skin === selectedSkin) {
             button.classList.add("active");
         }
 
         button.addEventListener("click", function() {
+            if (characterBusy) return;
+
             selectedSkin = skin;
             renderSkins();
+
+            emit("character:preview", String(selectedGender), String(selectedSkin));
         });
 
         grid.appendChild(button);
     });
 
+    const selectedIndex = skins.indexOf(selectedSkin) + 1;
+
     document.getElementById("selectedSkin").textContent =
-        "Seçilmiş skin: " + selectedSkin;
+        "Seçilmiş görünüş: " + selectedIndex + " / " + skins.length;
 }
 
 document.getElementById("maleButton").addEventListener("click", function() {
-    selectedGender = 1;
-    selectedSkin = maleSkins[0];
-
-    updateGenderButtons();
-    renderSkins();
+    selectGender(1);
 });
 
 document.getElementById("femaleButton").addEventListener("click", function() {
-    selectedGender = 2;
-    selectedSkin = femaleSkins[0];
+    selectGender(2);
+});
 
-    updateGenderButtons();
-    renderSkins();
+document.getElementById("rotateLeft").addEventListener("click", function() {
+    emit("character:rotate", "-1");
+});
+
+document.getElementById("rotateRight").addEventListener("click", function() {
+    emit("character:rotate", "1");
 });
 
 document.getElementById("showRegister").addEventListener("click", function() {
@@ -519,13 +573,11 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
         return;
     }
 
-    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
-        setBusy(true);
-        showMessage("Giriş yoxlanılır...", true);
+    setBusy(true);
+    showMessage("Giriş yoxlanılır...", true);
 
-        cef.emit("login:submit", playerUsername, password);
-    } else {
-        showMessage("Server bağlantısı tapılmadı.", false);
+    if (!emit("login:submit", playerUsername, password)) {
+        setBusy(false);
     }
 });
 
@@ -544,48 +596,45 @@ document.getElementById("registerForm").addEventListener("submit", function(even
         return;
     }
 
-    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
-        setBusy(true);
-        showMessage("Hesab yaradılır...", true);
+    setBusy(true);
+    showMessage("Hesab yaradılır...", true);
 
-        cef.emit("register:submit", playerUsername, password);
-    } else {
-        showMessage("Server bağlantısı tapılmadı.", false);
+    if (!emit("register:submit", playerUsername, password)) {
+        setBusy(false);
     }
 });
 
-document.getElementById("characterForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+characterButton.addEventListener("click", function() {
+    if (characterBusy) return;
 
-    const firstName = document.getElementById("firstName").value.trim();
-    const lastName = document.getElementById("lastName").value.trim();
-
-    const namePattern = /^[A-Za-z]{2,23}$/;
-
-    if (!namePattern.test(firstName) || !namePattern.test(lastName)) {
-        showMessage("Ad və soyad 2-23 ingilis hərfindən ibarət olmalıdır.", false);
+    if (selectedGender !== 1 && selectedGender !== 2) {
+        showMessage("Əvvəlcə cinsiyyət seçin.", false);
         return;
     }
 
-    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
-        characterButton.disabled = true;
+    const skins = selectedGender === 1 ? maleSkins : femaleSkins;
 
-        showMessage("Xarakter yaradılır...", true);
+    if (!skins.includes(selectedSkin)) {
+        showMessage("Yanlış görünüş seçilib.", false);
+        return;
+    }
 
-        cef.emit(
-            "character:create",
-            firstName,
-            lastName,
-            String(selectedGender),
-            String(selectedSkin)
-        );
-    } else {
-        showMessage("Server bağlantısı tapılmadı.", false);
+    characterBusy = true;
+    characterButton.disabled = true;
+
+    showMessage("Xarakter yaradılır...", true);
+
+    if (!emit(
+        "character:create",
+        String(selectedGender),
+        String(selectedSkin)
+    )) {
+        characterBusy = false;
+        characterButton.disabled = false;
     }
 });
 
 if (typeof cef !== "undefined" && typeof cef.on === "function") {
-
     cef.on("auth:username", function(username) {
         setUsername(username);
     });
@@ -596,20 +645,19 @@ if (typeof cef !== "undefined" && typeof cef.on === "function") {
 
     cef.on("auth:result", function(success, text) {
         setBusy(false);
-        showMessage(text, success);
+        showMessage(text, !!success);
     });
 
-    cef.on("character:show", function() {
-        showCharacterScreen();
+    cef.on("character:show", function(username) {
+        showCharacterScreen(username);
     });
 
     cef.on("character:result", function(success, text) {
-        characterButton.disabled = false;
-        showMessage(text, success);
+        characterBusy = false;
+        characterButton.disabled = !success;
+        showMessage(text, !!success);
     });
 }
-
 </script>
-
 </body>
 </html>
