@@ -40,8 +40,15 @@ body {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateX(15px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 .logo {
@@ -278,6 +285,7 @@ button:disabled {
 
         <form id="loginForm">
             <label class="label" for="loginPassword">ŞİFRƏ</label>
+
             <input
                 type="password"
                 id="loginPassword"
@@ -304,6 +312,7 @@ button:disabled {
 
         <form id="registerForm">
             <label class="label" for="registerPassword">YENİ ŞİFRƏ</label>
+
             <input
                 type="password"
                 id="registerPassword"
@@ -376,7 +385,11 @@ button:disabled {
     </div>
 
     <div class="message" id="message"></div>
-    <div class="footer">GOLDEN BAKU © 2026</div>
+
+    <div class="footer">
+        GOLDEN BAKU © 2026
+    </div>
+
 </div>
 
 <script>
@@ -401,8 +414,15 @@ let selectedSkin = -1;
 let currentMode = "login";
 let characterBusy = false;
 
+// =====================================
+// CEF EVENTS
+// =====================================
+
 function emit(name, ...args) {
-    if (typeof cef !== "undefined" && typeof cef.emit === "function") {
+    if (
+        typeof cef !== "undefined" &&
+        typeof cef.emit === "function"
+    ) {
         cef.emit(name, ...args);
         return true;
     }
@@ -410,6 +430,10 @@ function emit(name, ...args) {
     showMessage("Server bağlantısı tapılmadı.", false);
     return false;
 }
+
+// =====================================
+// USERNAME
+// =====================================
 
 function setUsername(username) {
     playerUsername = String(username || "");
@@ -419,23 +443,43 @@ function setUsername(username) {
     document.getElementById("characterUsername").textContent = playerUsername;
 }
 
+// =====================================
+// MESSAGES
+// =====================================
+
 function showMessage(text, success) {
     message.textContent = text || "";
-    message.style.color = success ? "#d6a84b" : "#ff7777";
+
+    message.style.color = success
+        ? "#d6a84b"
+        : "#ff7777";
 }
+
+// =====================================
+// BUSY STATE
+// =====================================
 
 function setBusy(busy) {
     loginButton.disabled = busy;
     registerButton.disabled = busy;
+
     characterBusy = busy;
 
     if (characterButton) {
-        characterButton.disabled = busy || selectedGender === 0 || selectedSkin < 0;
+        characterButton.disabled =
+            busy ||
+            selectedGender === 0 ||
+            selectedSkin < 0;
     }
 }
 
+// =====================================
+// AUTH MODE
+// =====================================
+
 function setMode(mode) {
     currentMode = mode;
+
     message.textContent = "";
 
     loginSection.hidden = mode !== "login";
@@ -447,6 +491,10 @@ function setMode(mode) {
 
     setBusy(false);
 }
+
+// =====================================
+// CHARACTER SCREEN
+// =====================================
 
 function showCharacterScreen(username) {
     if (username) {
@@ -468,16 +516,30 @@ function showCharacterScreen(username) {
     document.getElementById("maleButton").classList.remove("active");
     document.getElementById("femaleButton").classList.remove("active");
 
+    document.getElementById("skinGrid").innerHTML = "";
+
+    document.getElementById("selectedSkin").textContent =
+        "Görünüş seçilməyib";
+
     characterButton.disabled = true;
     characterBusy = false;
 }
 
+// =====================================
+// GENDER SELECTION
+// =====================================
+
 function selectGender(gender) {
-    if (characterBusy) return;
+    if (characterBusy) {
+        return;
+    }
 
     selectedGender = gender;
 
-    const skins = gender === 1 ? maleSkins : femaleSkins;
+    const skins = gender === 1
+        ? maleSkins
+        : femaleSkins;
+
     selectedSkin = skins[0];
 
     document.getElementById("maleButton").classList.toggle(
@@ -494,14 +556,26 @@ function selectGender(gender) {
     document.getElementById("skinSection").hidden = false;
 
     renderSkins();
-    emit("character:preview", String(selectedGender), String(selectedSkin));
+
+    emit(
+        "character:preview",
+        String(selectedGender),
+        String(selectedSkin)
+    );
 
     characterButton.disabled = false;
 }
 
+// =====================================
+// SKIN SELECTION
+// =====================================
+
 function renderSkins() {
     const grid = document.getElementById("skinGrid");
-    const skins = selectedGender === 1 ? maleSkins : femaleSkins;
+
+    const skins = selectedGender === 1
+        ? maleSkins
+        : femaleSkins;
 
     grid.innerHTML = "";
 
@@ -510,6 +584,7 @@ function renderSkins() {
 
         button.type = "button";
         button.className = "skin-card";
+
         button.textContent = "GÖRÜNÜŞ " + (index + 1);
 
         if (skin === selectedSkin) {
@@ -517,12 +592,19 @@ function renderSkins() {
         }
 
         button.addEventListener("click", function() {
-            if (characterBusy) return;
+            if (characterBusy) {
+                return;
+            }
 
             selectedSkin = skin;
+
             renderSkins();
 
-            emit("character:preview", String(selectedGender), String(selectedSkin));
+            emit(
+                "character:preview",
+                String(selectedGender),
+                String(selectedSkin)
+            );
         });
 
         grid.appendChild(button);
@@ -531,110 +613,229 @@ function renderSkins() {
     const selectedIndex = skins.indexOf(selectedSkin) + 1;
 
     document.getElementById("selectedSkin").textContent =
-        "Seçilmiş görünüş: " + selectedIndex + " / " + skins.length;
+        "Seçilmiş görünüş: " +
+        selectedIndex +
+        " / " +
+        skins.length;
 }
 
-document.getElementById("maleButton").addEventListener("click", function() {
-    selectGender(1);
-});
+// =====================================
+// GENDER BUTTONS
+// =====================================
 
-document.getElementById("femaleButton").addEventListener("click", function() {
-    selectGender(2);
-});
-
-document.getElementById("rotateLeft").addEventListener("click", function() {
-    emit("character:rotate", "-1");
-});
-
-document.getElementById("rotateRight").addEventListener("click", function() {
-    emit("character:rotate", "1");
-});
-
-document.getElementById("showRegister").addEventListener("click", function() {
-    setMode("register");
-});
-
-document.getElementById("showLogin").addEventListener("click", function() {
-    setMode("login");
-});
-
-document.getElementById("loginForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const password = loginPassword.value;
-
-    if (!playerUsername) {
-        showMessage("İstifadəçi məlumatları yüklənmədi.", false);
-        return;
+document.getElementById("maleButton").addEventListener(
+    "click",
+    function() {
+        selectGender(1);
     }
+);
 
-    if (password.length < 8 || password.length > 64) {
-        showMessage("Şifrə 8-64 simvol arasında olmalıdır.", false);
-        return;
+document.getElementById("femaleButton").addEventListener(
+    "click",
+    function() {
+        selectGender(2);
     }
+);
 
-    setBusy(true);
-    showMessage("Giriş yoxlanılır...", true);
+// =====================================
+// CHARACTER ROTATION
+// =====================================
 
-    if (!emit("login:submit", playerUsername, password)) {
-        setBusy(false);
+document.getElementById("rotateLeft").addEventListener(
+    "click",
+    function() {
+        if (selectedGender === 0 || characterBusy) {
+            return;
+        }
+
+        emit("character:rotate", "-1");
     }
-});
+);
 
-document.getElementById("registerForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+document.getElementById("rotateRight").addEventListener(
+    "click",
+    function() {
+        if (selectedGender === 0 || characterBusy) {
+            return;
+        }
 
-    const password = registerPassword.value;
-
-    if (!playerUsername) {
-        showMessage("İstifadəçi məlumatları yüklənmədi.", false);
-        return;
+        emit("character:rotate", "1");
     }
+);
 
-    if (password.length < 8 || password.length > 64) {
-        showMessage("Şifrə 8-64 simvol arasında olmalıdır.", false);
-        return;
+// =====================================
+// AUTH NAVIGATION
+// =====================================
+
+document.getElementById("showRegister").addEventListener(
+    "click",
+    function() {
+        setMode("register");
     }
+);
 
-    setBusy(true);
-    showMessage("Hesab yaradılır...", true);
-
-    if (!emit("register:submit", playerUsername, password)) {
-        setBusy(false);
+document.getElementById("showLogin").addEventListener(
+    "click",
+    function() {
+        setMode("login");
     }
-});
+);
 
-characterButton.addEventListener("click", function() {
-    if (characterBusy) return;
+// =====================================
+// LOGIN
+// =====================================
 
-    if (selectedGender !== 1 && selectedGender !== 2) {
-        showMessage("Əvvəlcə cinsiyyət seçin.", false);
-        return;
+document.getElementById("loginForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+
+        const password = loginPassword.value;
+
+        if (!playerUsername) {
+            showMessage(
+                "İstifadəçi məlumatları yüklənmədi.",
+                false
+            );
+
+            return;
+        }
+
+        if (password.length < 8 || password.length > 64) {
+            showMessage(
+                "Şifrə 8-64 simvol arasında olmalıdır.",
+                false
+            );
+
+            return;
+        }
+
+        setBusy(true);
+
+        showMessage(
+            "Giriş yoxlanılır...",
+            true
+        );
+
+        if (!emit(
+            "login:submit",
+            playerUsername,
+            password
+        )) {
+            setBusy(false);
+        }
     }
+);
 
-    const skins = selectedGender === 1 ? maleSkins : femaleSkins;
+// =====================================
+// REGISTER
+// =====================================
 
-    if (!skins.includes(selectedSkin)) {
-        showMessage("Yanlış görünüş seçilib.", false);
-        return;
+document.getElementById("registerForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+
+        const password = registerPassword.value;
+
+        if (!playerUsername) {
+            showMessage(
+                "İstifadəçi məlumatları yüklənmədi.",
+                false
+            );
+
+            return;
+        }
+
+        if (password.length < 8 || password.length > 64) {
+            showMessage(
+                "Şifrə 8-64 simvol arasında olmalıdır.",
+                false
+            );
+
+            return;
+        }
+
+        setBusy(true);
+
+        showMessage(
+            "Hesab yaradılır...",
+            true
+        );
+
+        if (!emit(
+            "register:submit",
+            playerUsername,
+            password
+        )) {
+            setBusy(false);
+        }
     }
+);
 
-    characterBusy = true;
-    characterButton.disabled = true;
+// =====================================
+// CREATE CHARACTER
+// =====================================
 
-    showMessage("Xarakter yaradılır...", true);
+characterButton.addEventListener(
+    "click",
+    function() {
+        if (characterBusy) {
+            return;
+        }
 
-    if (!emit(
-        "character:create",
-        String(selectedGender),
-        String(selectedSkin)
-    )) {
-        characterBusy = false;
-        characterButton.disabled = false;
+        if (
+            selectedGender !== 1 &&
+            selectedGender !== 2
+        ) {
+            showMessage(
+                "Əvvəlcə cinsiyyət seçin.",
+                false
+            );
+
+            return;
+        }
+
+        const skins = selectedGender === 1
+            ? maleSkins
+            : femaleSkins;
+
+        if (!skins.includes(selectedSkin)) {
+            showMessage(
+                "Yanlış görünüş seçilib.",
+                false
+            );
+
+            return;
+        }
+
+        characterBusy = true;
+        characterButton.disabled = true;
+
+        showMessage(
+            "Xarakter yaradılır...",
+            true
+        );
+
+        if (!emit(
+            "character:create",
+            String(selectedGender),
+            String(selectedSkin)
+        )) {
+            characterBusy = false;
+            characterButton.disabled = false;
+        }
     }
-});
+);
 
-if (typeof cef !== "undefined" && typeof cef.on === "function") {
+// =====================================
+// CEF LISTENERS
+// =====================================
+
+if (
+    typeof cef !== "undefined" &&
+    typeof cef.on === "function"
+) {
     cef.on("auth:username", function(username) {
         setUsername(username);
     });
@@ -645,7 +846,11 @@ if (typeof cef !== "undefined" && typeof cef.on === "function") {
 
     cef.on("auth:result", function(success, text) {
         setBusy(false);
-        showMessage(text, !!success);
+
+        showMessage(
+            text,
+            !!success
+        );
     });
 
     cef.on("character:show", function(username) {
@@ -654,10 +859,19 @@ if (typeof cef !== "undefined" && typeof cef.on === "function") {
 
     cef.on("character:result", function(success, text) {
         characterBusy = false;
-        characterButton.disabled = !success;
-        showMessage(text, !!success);
+
+        characterButton.disabled =
+            !success ||
+            selectedGender === 0 ||
+            selectedSkin < 0;
+
+        showMessage(
+            text,
+            !!success
+        );
     });
 }
 </script>
+
 </body>
 </html>
